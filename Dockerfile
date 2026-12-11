@@ -4,6 +4,8 @@ COPY package.json ./
 RUN npm install
 COPY angular.json tsconfig.json ./
 COPY src ./src
+COPY scripts ./scripts
+COPY vercel.json ./
 RUN npm run build
 FROM node:22-alpine
 WORKDIR /app

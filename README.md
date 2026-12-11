@@ -1,3 +1,7 @@
+# V5.1.1 build-root hotfix
+
+Extract this ZIP directly into the Git repository root. The root must contain package.json, angular.json, vercel.json, src/, api/, server/ and scripts/. Set Vercel Root Directory to ./ (not server), Angular preset, npm run build, dist/tracker/browser, Node 22.x. Keep DATABASE_URL unchanged. Run npm install and npm run build before pushing.
+
 # HomeLedger 5.0 — GitHub + Vercel
 
 Angular 19 frontend, Express API via `api/[...path].mjs`, external PostgreSQL. Existing V4 financial modules and schema retained. Docker remains optional (see README-Docker.md).
