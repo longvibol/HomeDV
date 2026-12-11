@@ -1,0 +1,9 @@
+{
+  "name": "homeledger-api",
+  "version": "5.0.0",
+  "type": "module",
+  "dependencies": {
+    "express": "^4.21.2",
+    "pg": "^8.13.3"
+  }
+}
