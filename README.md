@@ -24,3 +24,10 @@ Angular 19 frontend, Express API via `api/[...path].mjs`, external PostgreSQL. E
 - No background timers in Vercel; schedule database maintenance separately (expired sessions and old auth_limits rows). Rate limits are persisted in PostgreSQL, keyed by IP hash; review proxy configuration and abuse protection before public launch.
 - Email verification, password reset and MFA remain unimplemented. Public deployment is not production-certified. Review Vercel plan terms for commercial use.
 - Verification: Node syntax and ZIP integrity only. npm dependencies unavailable in local cache; Angular build and actual Vercel/Neon integration not tested.
+
+## v5.1.0 authentication hotfix
+The async middleware wrapper now forwards Express next to registration/login rate limiting and authenticated routes. Missing database configuration and common database connectivity failures return a clearer error. No database reset or schema migration is required by this patch.
+
+Copy these files over your existing Git checkout (keep .git and local .env), commit and push. Verify DATABASE_URL in Vercel Production settings and redeploy if changed. Test /api/health, registration, login, refresh, logout and separate-account data isolation. If registration says account already exists, try signing in instead. Never commit database credentials.
+
+Local regression test: `node --test tests/*.test.mjs`. These tests cover middleware forwarding and error propagation, not live PostgreSQL or Vercel integration.
